@@ -33,7 +33,7 @@ public class DialogueController : MonoBehaviour
     {
         foreach(Transform child in choiceContainer) Destroy(child.gameObject);
     }
-    public GameObject CreateChoiceButton(string choiceText, UnityEngine.Events.UnityAction onClick)
+    public  GameObject CreateChoiceButton(string choiceText, UnityEngine.Events.UnityAction onClick)
     {
         GameObject choiceButton = Instantiate(choiceButtonPrefab,choiceContainer);
         choiceButton.GetComponentInChildren<TMP_Text>().text = choiceText;

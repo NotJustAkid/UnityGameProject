@@ -14,11 +14,16 @@ public class NPCdialogue : ScriptableObject
     public float voicePitch = 1f;
 
     public DialogueChoice[] choices;
-} 
+    public int questInProgressIndex;
+    public int questCompletedIndex;
+    public Quest quest;
+}
 [System.Serializable]
 public class DialogueChoice
 {
     public int dialogueIndex;//dialogue lines where choices appear
     public string[] choices; //player responce options
     public int[]nextDialogueIndexes;
+    public bool[] givesQuest;
+
 }

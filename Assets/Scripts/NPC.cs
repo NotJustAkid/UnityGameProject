@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine.UI;
 using UnityEngine;
 using System.Collections;
+using System;
 
 public class NPC : MonoBehaviour, IInteractable
 {
@@ -9,6 +10,9 @@ public class NPC : MonoBehaviour, IInteractable
     private DialogueController dialogueUI;
     private int dialogueIndex;
     private bool isTyping, isDialogueActive;
+
+    private enum QuestState {NotStarted,InProgress,Completed}
+    private QuestState questState = QuestState.NotStarted;
 
     private void Start()
     {
@@ -34,17 +38,46 @@ public class NPC : MonoBehaviour, IInteractable
             StartDialogue();
         }
     }
-        void StartDialogue()
+    void StartDialogue()
+    {
+        SyncQuestState();
+
+        if(questState == QuestState.NotStarted)
         {
-            isDialogueActive = true;
             dialogueIndex = 0;
-
-            dialogueUI.SetNPCInfo(dialogueData.npcName,dialogueData.npcPortrait);
-            dialogueUI.ShowDialogueUI(true);
-            PauseController.SetPause(true);
-
-            DisplayCurrentLine();
         }
+        else if(questState == QuestState.InProgress)
+        {
+            dialogueIndex = dialogueData.questInProgressIndex;
+        }
+        else if(questState == QuestState.Completed)
+        {
+            dialogueIndex = dialogueData.questCompletedIndex;
+        }
+        
+        isDialogueActive = true;
+
+        dialogueUI.SetNPCInfo(dialogueData.npcName,dialogueData.npcPortrait);
+        dialogueUI.ShowDialogueUI(true);
+        PauseController.SetPause(true);
+
+        DisplayCurrentLine();
+    }
+
+    private void SyncQuestState()
+    {
+        if(dialogueData.quest == null)return;
+
+        string questID = dialogueData.quest.questID;
+        if (QuestController.Instance.IsQuestActive(questID))
+        {
+            questState = QuestState.InProgress;
+        }
+        else
+        {
+            questState = QuestState.NotStarted;
+        }
+    }
     void NextLine()
     {
         if (isTyping)
@@ -55,10 +88,8 @@ public class NPC : MonoBehaviour, IInteractable
             isTyping = false;
             return;
         }
-
-        //clear out existing choices
         dialogueUI.ClearChoices();
-        //check endDialogueLines 
+
         if(dialogueData.endDialogueLines.Length > dialogueIndex && dialogueData.endDialogueLines[dialogueIndex])
          {
             EndDialogue();    
@@ -75,7 +106,6 @@ public class NPC : MonoBehaviour, IInteractable
         //check if choice & display
         if(++dialogueIndex < dialogueData.dialogueLines.Length)
         {
-            //if another line, type next line
             DisplayCurrentLine();
         }
         else
@@ -97,26 +127,28 @@ public class NPC : MonoBehaviour, IInteractable
             }
             isTyping = false;
 
-Debug.Log("FINISHED TYPING INDEX: " + dialogueIndex);
-
             if(dialogueData.autoProgressLines.Length > dialogueIndex && dialogueData.autoProgressLines[dialogueIndex])
         {
-             Debug.Log("AUTO PROGRESS TRIGGERED AT: " + dialogueIndex);
             yield return new WaitForSeconds(dialogueData.autoProgressDelay);
             NextLine();
         }
     }
     void DisplayChoices(DialogueChoice choice)
     {
-        Debug.Log("DISPLAY CHOICES CALLED!");
         for(int i = 0;i < choice.choices.Length; i++)
         {
             int nextIndex = choice.nextDialogueIndexes[i];
-            dialogueUI.CreateChoiceButton(choice.choices[i],() => ChooseOption(nextIndex) );
+            bool givesQuest = choice.givesQuest[i];
+            dialogueUI.CreateChoiceButton(choice.choices[i],() => ChooseOption(nextIndex,givesQuest));
         }
     }
-    void ChooseOption(int nextIndex)
-    {
+    void ChooseOption(int nextIndex,bool givesQuest)
+    { 
+        if (givesQuest)
+        {
+            QuestController.Instance.AcceptQuest(dialogueData.quest);
+            questState = QuestState.InProgress;
+        }
         dialogueIndex = nextIndex;
         dialogueUI.ClearChoices();
         DisplayCurrentLine();

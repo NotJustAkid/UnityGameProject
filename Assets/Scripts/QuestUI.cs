@@ -3,21 +3,14 @@ using TMPro;
 using UnityEngine;
 
 public class QuestUI : MonoBehaviour
-{
+{ 
     public Transform questListContent;
     public GameObject questEntryPrefab;
     public GameObject objectiveTextPrefab;
 
-    public Quest testQuest;
-    public int testQuestAmount;
-    private List<QuestProgress> testQuests = new();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        for(int i = 0;i < testQuestAmount; i++)
-        {
-            testQuests.Add(new QuestProgress(testQuest));
-        }
         UpdateQuestUI();
     }
     public void UpdateQuestUI()
@@ -27,7 +20,7 @@ public class QuestUI : MonoBehaviour
             Destroy(child.gameObject);
         }
         //build entry quest
-        foreach(var quest in testQuests)
+        foreach(var quest in QuestController.Instance.activeQuests)
         {
             GameObject entry = Instantiate(questEntryPrefab,questListContent);
             TMP_Text questNameText = entry.transform.Find("QuestName").GetComponent<TMP_Text>();
@@ -42,11 +35,5 @@ public class QuestUI : MonoBehaviour
                 objText.text = $"{objective.description}({objective.currentAmount}/{objective.requiredAmount})";
             }
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
