@@ -13,6 +13,8 @@ public class QuestController : MonoBehaviour
         else Destroy(gameObject);
 
         questUI = FindAnyObjectByType<QuestUI>();
+
+        InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuests;
     }
     public void AcceptQuest(Quest quest)
     {
@@ -21,4 +23,27 @@ public class QuestController : MonoBehaviour
         questUI.UpdateQuestUI();
     }
     public bool IsQuestActive(string questID) => activeQuests.Exists(q => q.QuestId == questID);
+    public void CheckInventoryForQuests()
+    {
+        Dictionary <int,int> itemCounts = InventoryController.Instance.GetItemCounts();
+
+        foreach(QuestProgress quest in activeQuests)
+        {
+            foreach(QuestObjective questObjective in quest.objectives)
+            {
+                if(questObjective.type != ObjectiveType.CollectItem) continue;
+
+                if(!int.TryParse(questObjective.objectiveID,out int itemID))continue;
+
+                int newAmount = itemCounts.TryGetValue(itemID,out int count) ? Mathf.Min(count,questObjective.requiredAmount) : 0 ;
+
+                if(questObjective.currentAmount != newAmount)
+                {
+                    questObjective.currentAmount = newAmount;
+                }
+            }
+        }
+        
+        questUI.UpdateQuestUI();
+    }
 }

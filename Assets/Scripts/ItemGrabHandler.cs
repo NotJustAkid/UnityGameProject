@@ -139,11 +139,12 @@ public class ItemGrabHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         dropItem.GetComponent<BounceEffect>().StartBounce();
 
         //destroy the UI 
-        if(quantity<=1&&originalSlot.currentItem == null)
+        if(quantity<= 1 && originalSlot.currentItem == null)
         {
             Destroy(gameObject); // Destroy the item in the inventory (UI) after dropping it in the world
         }
-   }
+        InventoryController.Instance.RebuildItemCounts();
+    }
     public void OnPointerClick(PointerEventData eventData)
     {
         if(eventData.button == PointerEventData.InputButton.Right)
