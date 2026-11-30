@@ -14,12 +14,13 @@ public class QuestController : MonoBehaviour
 
         questUI = FindAnyObjectByType<QuestUI>();
 
-        InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuests;
+         InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuests;
     }
     public void AcceptQuest(Quest quest)
     {
         if(IsQuestActive(quest.questID))return;
         activeQuests.Add(new QuestProgress(quest));
+        CheckInventoryForQuests(); 
         questUI.UpdateQuestUI();
     }
     public bool IsQuestActive(string questID) => activeQuests.Exists(q => q.QuestId == questID);
@@ -43,7 +44,13 @@ public class QuestController : MonoBehaviour
                 }
             }
         }
-        
+
+        questUI.UpdateQuestUI();
+    }
+    public void LoadQuestProgress(List<QuestProgress> savedQuests)
+    {
+        activeQuests = savedQuests ?? new();
+        CheckInventoryForQuests();
         questUI.UpdateQuestUI();
     }
 }

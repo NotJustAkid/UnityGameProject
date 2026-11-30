@@ -37,7 +37,8 @@ public class SaveController : MonoBehaviour
             currentScene = FindAnyObjectByType<CinemachineConfiner2D>().BoundingShape2D.name, // Get the name of the current scene from the CinemachineConfiner2D component
             inventorySaveData = inventoryController.GetInventoryItems(), // Get the player's inventory items from the InventoryController
             hotbarSaveData = hotbarController.GetHotbarItems(), // Get the player's hotbar items from the HotBarController
-            chestSaveData = GetChestsState()
+            chestSaveData = GetChestsState(),
+            questProgressesData = QuestController.Instance.activeQuests
         };
         File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData)); // Serialize the save data to JSON and write it to the save file
     }
@@ -72,6 +73,8 @@ public class SaveController : MonoBehaviour
             MapController_Dynamic.Instance?.GenerateMap(savedMapBoundary);
             
             LoadChestStates(saveData.chestSaveData);
+
+            QuestController.Instance.LoadQuestProgress(saveData.questProgressesData);
         }
         else
         {

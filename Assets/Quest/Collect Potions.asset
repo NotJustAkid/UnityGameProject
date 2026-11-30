@@ -21,8 +21,8 @@ MonoBehaviour:
     type: 0
     requiredAmount: 5
     currentAmount: 0
-  - objectiveID: 
-    description: 
+  - objectiveID: 2
+    description: 'Collect 5 heart potion '
     type: 0
-    requiredAmount: 0
+    requiredAmount: 2
     currentAmount: 0

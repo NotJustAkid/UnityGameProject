@@ -3653,7 +3653,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f4ab4b8dad0c4c00b2f4541f5b3fd73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  itemPrefab: {fileID: 559254021112258687, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
+  itemPrefab: {fileID: 4794699580651400065, guid: 75448a4edc60140459241e2791803403, type: 3}
   openedSprite: {fileID: -146963198, guid: 38f89d86cd78b4657812c8748eee1ec6, type: 3}
 --- !u!61 &777873796
 BoxCollider2D:
@@ -39363,8 +39363,6 @@ MonoBehaviour:
   questListContent: {fileID: 1479587599}
   questEntryPrefab: {fileID: 777101246341336136, guid: 3473fa9961064447193ce8f1c8b13e33, type: 3}
   objectiveTextPrefab: {fileID: 2675894244027431531, guid: 9b52c8760912f490ba1ad6254c6f8047, type: 3}
-  testQuest: {fileID: 11400000, guid: da6446a1890084256a9e5509ebb91f48, type: 2}
-  testQuestAmount: 1
 --- !u!1 &1716759468
 GameObject:
   m_ObjectHideFlags: 0
@@ -49686,7 +49684,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f281bc95b65554596a1ff0e33b1fc1d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  activateQuests: []
+  activeQuests: []
 --- !u!1 &2118049284
 GameObject:
   m_ObjectHideFlags: 0
