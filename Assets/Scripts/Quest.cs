@@ -9,6 +9,7 @@ public class Quest : ScriptableObject
     public string questName;
     public string description;
     public List<QuestObjective> objectives;
+    public List<QuestReward> questRewards;
 
     private void OnValidate()
     {
@@ -54,6 +55,15 @@ public class Quest : ScriptableObject
                 });
             }
         }
-        public bool IsCompleted => objectives.TrueForAll(o => o.IsCompleted);
-        public string QuestId => quest.questID;
-    }
+    public bool IsCompleted => objectives.TrueForAll(o => o.IsCompleted);
+    public string QuestId => quest.questID;
+}
+
+[System.Serializable]
+public class QuestReward
+{
+    public RewardType type;
+    public int rewardID;
+    public int amount = 1;
+}
+public enum RewardType{Item, Gold, Experience,Custom}

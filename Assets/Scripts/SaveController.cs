@@ -38,7 +38,8 @@ public class SaveController : MonoBehaviour
             inventorySaveData = inventoryController.GetInventoryItems(), // Get the player's inventory items from the InventoryController
             hotbarSaveData = hotbarController.GetHotbarItems(), // Get the player's hotbar items from the HotBarController
             chestSaveData = GetChestsState(),
-            questProgressesData = QuestController.Instance.activeQuests
+            questProgressesData = QuestController.Instance.activeQuests,
+            handinQuestIDs = QuestController.Instance.handinQuestIDs
         };
         File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData)); // Serialize the save data to JSON and write it to the save file
     }
@@ -75,6 +76,8 @@ public class SaveController : MonoBehaviour
             LoadChestStates(saveData.chestSaveData);
 
             QuestController.Instance.LoadQuestProgress(saveData.questProgressesData);
+
+            QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs;
         }
         else
         {

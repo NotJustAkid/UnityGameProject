@@ -40,6 +40,7 @@ public class NPC : MonoBehaviour, IInteractable
     }
     void StartDialogue()
     {
+
         SyncQuestState();
 
         if(questState == QuestState.NotStarted)
@@ -66,12 +67,15 @@ public class NPC : MonoBehaviour, IInteractable
 
     private void SyncQuestState()
     {
+        Debug.Log("SyncQuestState called on: " + gameObject.name
+    + " | Instance: " + GetEntityId());
         if(dialogueData.quest == null)return;
 
         string questID = dialogueData.quest.questID;
 
         if(QuestController.Instance.IsQuestCompleted(questID) || QuestController.Instance.IsQuestHandedIn(questID))
         {
+            
             questState = QuestState.Completed;
         }
         else if (QuestController.Instance.IsQuestActive(questID))
@@ -165,6 +169,8 @@ public class NPC : MonoBehaviour, IInteractable
     }
     public void EndDialogue()
     {
+        Debug.Log("EndDialogue on: " + gameObject.name
+    + " | Instance: " + GetEntityId());
         if(questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
         {
             HandleQuestCompletion(dialogueData.quest);

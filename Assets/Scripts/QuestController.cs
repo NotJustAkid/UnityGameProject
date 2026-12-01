@@ -55,12 +55,18 @@ public class QuestController : MonoBehaviour
     }
     public void HandInQuest(string questID)
     {
+        Debug.Log("HandInQuest called: " + questID);
+
+        QuestProgress quest = activeQuests.Find(q => q.QuestId == questID);
+      
         if (!RemoveRequiredItemFromInventory(questID))
         {
+            Debug.Log("HandInQuest: RemoveRequiredItemFromInventory returned FALSE");
             return; //quest couldnt completed without required item
         }
 
-        QuestProgress quest = activeQuests.Find(q => q.QuestId == questID);
+    Debug.Log("HandInQuest: items removed, quest found = " + (quest != null));
+
         if(quest != null)
         {
             handinQuestIDs.Add(questID);

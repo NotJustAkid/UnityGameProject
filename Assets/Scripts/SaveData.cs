@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 [System.Serializable]
 
@@ -12,6 +13,7 @@ public class SaveData
     public List<InventorySaveData> hotbarSaveData; // A list to hold the player's hotbar items
     public List<ChestSaveData> chestSaveData;
     public List<QuestProgress> questProgressesData;
+    public List <string> handinQuestIDs;
 } 
 
 [System.Serializable]
