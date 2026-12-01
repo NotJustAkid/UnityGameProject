@@ -69,7 +69,12 @@ public class NPC : MonoBehaviour, IInteractable
         if(dialogueData.quest == null)return;
 
         string questID = dialogueData.quest.questID;
-        if (QuestController.Instance.IsQuestActive(questID))
+
+        if(QuestController.Instance.IsQuestCompleted(questID) || QuestController.Instance.IsQuestHandedIn(questID))
+        {
+            questState = QuestState.Completed;
+        }
+        else if (QuestController.Instance.IsQuestActive(questID))
         {
             questState = QuestState.InProgress;
         }
@@ -160,11 +165,19 @@ public class NPC : MonoBehaviour, IInteractable
     }
     public void EndDialogue()
     {
+        if(questState == QuestState.Completed && !QuestController.Instance.IsQuestHandedIn(dialogueData.quest.questID))
+        {
+            HandleQuestCompletion(dialogueData.quest);
+        }
         StopAllCoroutines();
         isDialogueActive = false;
         dialogueUI.SetDialogueText ("");
         dialogueUI.ShowDialogueUI(false);
         PauseController.SetPause(false);
+    }
+    void HandleQuestCompletion(Quest quest)
+    {
+        QuestController.Instance.HandInQuest(quest.questID);
     }
 }
 

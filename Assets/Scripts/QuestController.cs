@@ -6,6 +6,7 @@ public class QuestController : MonoBehaviour
     public static QuestController Instance{get;private set;}
     public List<QuestProgress> activeQuests = new();
     private QuestUI questUI;
+    public List<string>handinQuestIDs = new();
 
     private void Awake()
     {
@@ -46,6 +47,58 @@ public class QuestController : MonoBehaviour
         }
 
         questUI.UpdateQuestUI();
+    }
+    public bool IsQuestCompleted(string questID)
+    {
+        QuestProgress quest = activeQuests.Find(q => q.QuestId == questID);
+        return quest != null && quest.objectives.TrueForAll(o => o.IsCompleted);
+    }
+    public void HandInQuest(string questID)
+    {
+        if (!RemoveRequiredItemFromInventory(questID))
+        {
+            return; //quest couldnt completed without required item
+        }
+
+        QuestProgress quest = activeQuests.Find(q => q.QuestId == questID);
+        if(quest != null)
+        {
+            handinQuestIDs.Add(questID);
+            activeQuests.Remove(quest);
+            questUI.UpdateQuestUI();
+        }
+    }
+    public bool IsQuestHandedIn(string questID)
+    {
+        return handinQuestIDs.Contains(questID);
+    }
+    public bool RemoveRequiredItemFromInventory(string questID)
+    {
+          QuestProgress quest = activeQuests.Find(q => q.QuestId == questID);
+          if(quest == null) return false;
+
+          Dictionary<int,int> requiredItems = new();
+
+          foreach(QuestObjective objective in quest.objectives)
+        {
+            if(objective.type == ObjectiveType.CollectItem && int.TryParse(objective.objectiveID, out int itemID))
+            {
+                requiredItems[itemID] = objective.requiredAmount;
+            }
+        }
+        Dictionary<int,int> itemCounts = InventoryController.Instance.GetItemCounts();
+        foreach(var item in requiredItems)
+        {
+            if (itemCounts.GetValueOrDefault(item.Key) < item.Value)
+            {
+                return false;
+            }
+        }
+        foreach(var itemRequirement in requiredItems)
+        {
+            InventoryController.Instance.RemoveItemFromInventory(itemRequirement.Key, itemRequirement.Value);
+        }
+        return true;
     }
     public void LoadQuestProgress(List<QuestProgress> savedQuests)
     {
