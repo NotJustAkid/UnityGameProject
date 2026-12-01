@@ -23,7 +23,7 @@ public class PlayerItemCollector : MonoBehaviour
                 if (itemAdded)
                 {
                     Debug.Log("PlayerItemCollector: Pickup triggered");
-                    item.Pickup();
+                    item.ShowPopup();
                     Destroy(collision.gameObject); // Destroy the item GameObject after adding it to the inventory
                 }
             }

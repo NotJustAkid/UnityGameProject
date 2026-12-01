@@ -9,10 +9,17 @@ public int ID;
 public string Name;
 public int quantity = 1;
 private TMP_Text quantityText;
+public int buyPrice = 10;
+[Range(0,1)]
+public float sellPriceMultiplier = 0.5f;
 public void Awake()
     {
         quantityText = GetComponentInChildren<TMP_Text>(); 
          UpdateQuantityDisplay();
+    }
+public int GetSellPrice()
+    {
+        return Mathf.RoundToInt(buyPrice *sellPriceMultiplier);
     }
 public void UpdateQuantityDisplay()
     {
@@ -45,7 +52,7 @@ public virtual void UseItem()
         Debug.Log($"Using item: {Name}"); // Log the name of the item being used
     }
 
-public virtual void Pickup()
+public virtual void ShowPopup()
     {
         Sprite itemIcon = GetComponent<Image>().sprite; // Get the sprite of the item to use as the icon in the UI
         if(ItemPickupUiController.Instance != null)
