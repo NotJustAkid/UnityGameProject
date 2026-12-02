@@ -122,6 +122,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   ID: 1
   Name: Potion
+  quantity: 1
+  buyPrice: 10
+  sellPriceMultiplier: 0.5
 --- !u!212 &1587370887529396701
 SpriteRenderer:
   serializedVersion: 3
@@ -267,8 +270,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 41.3, y: -29.1}
-  m_SizeDelta: {x: 40, y: 40}
+  m_AnchoredPosition: {x: 33.092773, y: -30}
+  m_SizeDelta: {x: 46.1855, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5276284694358390141
 CanvasRenderer:
@@ -327,8 +330,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 42
-  m_fontSizeBase: 42
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

@@ -27,6 +27,6 @@ public class ShopSlot : MonoBehaviour
     {
         currentItem = item;
         itemPrice = price;
-        UpdatePriceDisplay();
+        UpdatePriceDisplay(); 
     }
 }

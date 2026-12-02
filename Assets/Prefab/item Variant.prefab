@@ -20,6 +20,10 @@ PrefabInstance:
       propertyPath: Name
       value: Heart
       objectReference: {fileID: 0}
+    - target: {fileID: -8059128090000894477, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
+      propertyPath: buyPrice
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 559254021112258687, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: m_Name
       value: item Variant

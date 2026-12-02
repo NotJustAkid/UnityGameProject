@@ -3,6 +3,7 @@ using System.IO;
 using Unity.Cinemachine;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.Rendering;
 
 public class SaveController : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class SaveController : MonoBehaviour
 
     private Chest[] chests;
 
+    private ShopNPC[] shops;
     void Start()
     {
         Debug.Log(Application.persistentDataPath);
@@ -26,6 +28,7 @@ public class SaveController : MonoBehaviour
         inventoryController = FindAnyObjectByType<InventoryController>(); // Find the InventoryController script in the scene
         hotbarController = FindAnyObjectByType<HotBarController>(); // Find the HotBarController script in the scene
         chests = FindObjectsByType<Chest>();
+        shops = FindObjectsByType<ShopNPC>();
         
     }
 
@@ -39,9 +42,33 @@ public class SaveController : MonoBehaviour
             hotbarSaveData = hotbarController.GetHotbarItems(), // Get the player's hotbar items from the HotBarController
             chestSaveData = GetChestsState(),
             questProgressesData = QuestController.Instance.activeQuests,
-            handinQuestIDs = QuestController.Instance.handinQuestIDs
+            handinQuestIDs = QuestController.Instance.handinQuestIDs,
+            playerGold = CurrencyController.Instance.GetGold(),
+            shopStates = GetShopStates()
         };
         File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData)); // Serialize the save data to JSON and write it to the save file
+    }
+    private List<ShopInstanceData> GetShopStates()
+    {
+        List<ShopInstanceData> shopStates = new List<ShopInstanceData>();
+        foreach(var shop in shops)
+        {
+            ShopInstanceData shopData = new ShopInstanceData
+            {
+                shopID = shop.shopID,
+                stock = new List<ShopItemData>()
+            };
+            foreach(var stockItem in shop.GetCurrentStock())
+            {
+                shopData.stock.Add(new ShopItemData
+                {
+                    itemID = stockItem.itemID,
+                    quantity = stockItem.quantity
+                });
+            }
+            shopStates.Add(shopData);
+        }
+        return shopStates;
     }
     private List<ChestSaveData> GetChestsState()
     {
@@ -75,9 +102,13 @@ public class SaveController : MonoBehaviour
             
             LoadChestStates(saveData.chestSaveData);
 
+            LoadShopStates(saveData.shopStates);
+            CurrencyController.Instance.GetGold(saveData.playerGold);
+
             QuestController.Instance.LoadQuestProgress(saveData.questProgressesData);
 
             QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs;
+
         }
         else
         {
@@ -88,6 +119,28 @@ public class SaveController : MonoBehaviour
 
             MapController_Dynamic.Instance?.GenerateMap();
        } 
+    }
+     private void LoadShopStates(List<ShopInstanceData> shopStates)
+    {
+        if(shopStates == null)return;
+        foreach(var shop in shops)
+        {
+            ShopInstanceData shopData = shopStates.FirstOrDefault(s => s.shopID == shop.shopID);
+            if(shopData != null)
+            {
+                List<ShopNPC.ShopStockItem> loadedStock = new List<ShopNPC.ShopStockItem>();
+
+                foreach(var itemData in shopData.stock)
+                {
+                    loadedStock.Add(new ShopNPC.ShopStockItem
+                    {
+                        itemID = itemData.itemID,
+                        quantity = itemData.quantity
+                    });
+                }
+                shop.SetStock(loadedStock);
+            }
+        }
     }
     private void LoadChestStates(List<ChestSaveData> chestStates)
     {
