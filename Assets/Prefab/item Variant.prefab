@@ -111,11 +111,11 @@ PrefabInstance:
     - target: {fileID: 1587370887529396701, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -20188067, guid: 1be1cfdbadc304837b4906fd0b0c2d55, type: 3}
+      objectReference: {fileID: 21300000, guid: ec154320b403a4a379f540535f14e522, type: 3}
     - target: {fileID: 3883661821854286083, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -20188067, guid: 1be1cfdbadc304837b4906fd0b0c2d55, type: 3}
+      objectReference: {fileID: 21300000, guid: ec154320b403a4a379f540535f14e522, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
