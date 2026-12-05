@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8059128090000894477, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: ID
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: -8059128090000894477, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: Name
@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 559254021112258687, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: m_Name
-      value: item Variant
+      value: Branch
       objectReference: {fileID: 0}
     - target: {fileID: 1014337655989216832, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: m_Pivot.x
