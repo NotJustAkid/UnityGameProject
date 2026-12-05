@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c257f727211f49b7a3949286e58770d, type: 3}
+  m_Name: Mom_dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCdialogue
+  npcName: Uncle Lee
+  npcPortrait: {fileID: -7527145504033472756, guid: 75689673c483f449b9875e843061b149, type: 3}
+  dialogueLines:
+  - Son.. I need you to collect 5 branch and 10 grass
+  - Can you help your poor mother?
+  - Thank you son
+  - After you gathered the item, I will give you an Axe!
+  - Fine....
+  - 'Maybe you won''t be able to go the town '
+  - You can find by interacting with the stump and the grass around the house
+  - Thank you  son!
+  - Here are your axe!
+  autoProgressLines: 010101010101010100y
+  endDialogueLines: 000000010001010001y
+  autoProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSound: {fileID: 8300000, guid: 17434e233cdb74765808fafd36562fd8, type: 3}
+  voicePitch: 1
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - yes
+    - no
+    nextDialogueIndexes: 0200000004000000i
+    givesQuest: 0100y
+  questInProgressIndex: 6
+  questCompletedIndex: 7
+  quest: {fileID: 11400000, guid: 882a1f17d943d476da615ae40b869e91, type: 2}

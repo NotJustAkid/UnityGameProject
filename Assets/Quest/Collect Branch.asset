@@ -12,8 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e71cdad8c46c4b639945268a56eba77, type: 3}
   m_Name: Collect Branch
   m_EditorClassIdentifier: Assembly-CSharp::Quest
-  questID: 
-  questName: 
-  description: 
-  objectives: []
-  questRewards: []
+  questID: C54181124-5c5a-40fb-ab63-7743d7959645
+  questName: CollectWoodsAndGrass
+  description: Collect 5 Wood and 10 Grass
+  objectives:
+  - objectiveID: 4
+    description: Collect 5 Woods
+    type: 0
+    requiredAmount: 5
+    currentAmount: 0
+  - objectiveID: 5
+    description: Collect 10 Woods
+    type: 0
+    requiredAmount: 10
+    currentAmount: 0
+  questRewards:
+  - type: 0
+    rewardID: 0
+    amount: 0

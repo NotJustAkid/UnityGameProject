@@ -14,15 +14,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8059128090000894477, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: ID
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -8059128090000894477, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: Name
-      value: Heart
+      value: Branch
       objectReference: {fileID: 0}
     - target: {fileID: -8059128090000894477, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: buyPrice
-      value: 20
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -8059128090000894477, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
+      propertyPath: quantity
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 559254021112258687, guid: e3a26295877e24631b4371ba2de26d3e, type: 3}
       propertyPath: m_Name
