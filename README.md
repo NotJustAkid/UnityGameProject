@@ -2,13 +2,11 @@
 
 A 2D top-down game made in Unity to demonstrate gameplay systems: player movement, interaction, inventory and hotbar, NPC dialogue, quests, breakable objects, and save/load. The focus is on the scripts and how they work together, not on level or map design.
 
-![Screenshot](docs/screenshot.png)
-
 ## Credits and Attribution
 
 This project was built using the **GameCodeLibrary** tutorial series on YouTube as a starting point: [paste playlist link]. I did not follow it exactly. I changed parts of the tutorial code and wrote additional scripts myself.
 
-Art, audio, and fonts: [names and links].
+**Art and audio:** [Ninja Adventure Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack) by Pixel-Boy (sprites, tiles, facesets, and sound).
 
 ## What the Demo Shows
 
@@ -19,10 +17,9 @@ The player talks to different NPCs to trigger quests, starting with Mom, then th
 | Action | Input |
 |---|---|
 | Move | [WASD / Arrow keys] |
-| Interact / talk / continue dialogue | [key] |
+| Interact / talk / continue dialogue | 'E' |
 | Open menu and inventory | Tab |
-| Use hotbar item | 1 to 0 |
-| Break object in front of you | Left click (requires an axe) |
+| Break object in front of you | Left click |
 | Move or stack an item | Drag and drop |
 | Split a stack | Right click the item |
 | Drop an item into the world | Drag it outside the inventory |
@@ -41,15 +38,6 @@ The player talks to different NPCs to trigger quests, starting with Mom, then th
 | Pause / menu | `PauseController`, `MenuController` | Pauses the game during menus and dialogue |
 | Helpers | `GlobalHelper`, `BounceEffect` | Unique IDs for saved objects, bounce effect for dropped items |
 
-## Added or Changed by Me
-
-- **`Breakable` and `PlayerClickBreaker`:** left click breaks the object in front of the player, based on the direction they face, and the object can drop items.
-- **Tool requirement:** the blocking wood can only be cut if the player owns an axe. The axe is given as a quest reward.
-- **Hotbar-first pickup:** new items go to the hotbar first, then the inventory. Items in the hotbar count toward quests and quest hand-in.
-- **Dialogue close button:** closes whichever NPC is currently talking, so one button works for every NPC.
-- **Fixes:** quest rewards, dialogue choice arrays, and saving the quantity of stacked hotbar items.
-- [Add any other scripts, quests, NPCs, or dialogue you made yourself]
-
 ## Requirements
 
 - Unity 6000.6.0f1 (Unity 6.6)
@@ -66,16 +54,11 @@ The player talks to different NPCs to trigger quests, starting with Mom, then th
 
 The save file is `saveData.json` in Unity's `Application.persistentDataPath`. The path is printed in the Console when the game starts. Delete the file to start a new game.
 
-## Adding Content
-
-- **New item:** create the item prefab and add it to the **end** of the `ItemDictionary` list. IDs come from list position (position + 1), so don't reorder the list or old saves will load the wrong items.
-- **New quest:** create a Quest asset with a unique Quest ID and assign it to the NPC's dialogue asset. For collect objectives, the Objective ID is the item's ID.
-- **Dialogue choices:** `Choices`, `Next Dialogue Indexes`, and `Gives Quest` must all be the same size.
-
 ## Known Issues
 
 - Broken objects respawn after loading a saved game
 - No cutting animation yet
+- Collecting item drop 2 items
 - [Anything else you've noticed]
 
 ## License
