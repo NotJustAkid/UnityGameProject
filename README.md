@@ -4,7 +4,7 @@ A 2D top-down game made in Unity to demonstrate gameplay systems: player movemen
 
 ## Credits and Attribution
 
-This project was built using the **GameCodeLibrary** tutorial series on YouTube as a starting point: [paste playlist link]. I did not follow it exactly. I changed parts of the tutorial code and wrote additional scripts myself.
+This project was built using the **GameCodeLibrary** tutorial series on YouTube as a starting point: [https://youtu.be/HAVp6Z8b4xA?si=R1Pc1xE1xe2g7kuq]. I did not follow it exactly. I changed parts of the tutorial code and wrote additional scripts myself.
 
 **Art and audio:** [Ninja Adventure Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack) by Pixel-Boy (sprites, tiles, facesets, and sound).
 
