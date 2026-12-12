@@ -24,7 +24,7 @@ The player talks to different NPCs to trigger quests, starting with Mom, then th
 | Split a stack | Right click the item |
 | Drop an item into the world | Drag it outside the inventory |
 
-## Scripts Based on the Tutorial
+## Scripts 
 
 | System | Scripts | What it does |
 |---|---|---|
